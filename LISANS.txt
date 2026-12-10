@@ -1,0 +1,26 @@
+VOID SHOT - LİSANS
+
+Sürüm: 1.0.0
+Tarih: 10/12/2026
+Yapımcı: Emre Kebabcı (emrekebabci7@gmail.com)
+
+Void Shot ücretsizdir. Oynayabilir, kopyalayıp arkadaşlarınızla paylaşabilirsiniz.
+Oyunu satmak ve "Void Shot" adıyla değiştirilmiş sürümler yayınlamak yasaktır.
+
+GİZLİLİK
+Bu oyun verilerinizi toplamaz. İnternet bağlantısı kullanmaz; reklam, takip ya da
+çevrimiçi hesap içermez. İlerlemeniz yalnızca kendi bilgisayarınızda,
+~/.voidshot_save.json dosyasında tutulur. Dilediğinizde silebilirsiniz.
+
+İÇERİK
+Ses efektleri ve grafikler kodda üretilir. Oyunda dışarıdan gelen tek dosyalar
+fontlardır: Fira Sans (SIL Open Font License 1.1).
+Tam lisans metni: tasarim/fonts/OFL.txt
+
+KÜTÜPHANELER
+pygame (GNU LGPL-2.1), numpy (BSD 3-Clause).
+
+GARANTİ
+Oyun "olduğu gibi" sunulur; herhangi bir garanti verilmez.
+
+© 2026 Emre Kebabcı. Tüm hakları saklıdır.
