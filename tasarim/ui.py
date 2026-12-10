@@ -41,6 +41,48 @@ FONT_FILE_BOLD = os.path.join(_TDIR, 'fonts', 'FiraSans-Bold.ttf')
 ICON_FILE = os.path.join(_TDIR, 'icon.png')
 
 
+def _ci(c):
+    return (int(c[0]), int(c[1]), int(c[2]))
+
+
+def _ir(rect):
+    return tuple(int(v) for v in rect)
+
+
+def _locked(c):
+    return lerp_color(c, BG_BOT, 0.65)
+
+
+def aa_circle(surf, col, cx, cy, r):
+    """Yumusatilmis dolu daire."""
+    r = int(r)
+    if r < 1:
+        return
+    cx, cy = int(cx), int(cy)
+    gfxdraw.filled_circle(surf, cx, cy, r, _ci(col))
+    gfxdraw.aacircle(surf, cx, cy, r, _ci(col))
+
+
+def aa_poly(surf, col, pts):
+    p = [(int(x), int(y)) for x, y in pts]
+    if len(p) < 3:
+        return
+    gfxdraw.filled_polygon(surf, p, _ci(col))
+    gfxdraw.aapolygon(surf, p, _ci(col))
+
+
+def _make_bg():
+    """Bir kez cizilen zemin: hafif dikey gradyan ve nokta izgarasi."""
+    s = pygame.Surface((W, H))
+    for y in range(H):
+        t = y / (H - 1)
+        pygame.draw.line(s, _ci(lerp_color(BG_TOP, BG_BOT, t)), (0, y), (W, y))
+    for x in range(16, W, 32):
+        for y in range(16, H, 32):
+            pygame.draw.circle(s, _ci(DOT), (x, y), 1)
+    return s
+
+
 class UI:
     def __init__(self, game):
         self.g = game
